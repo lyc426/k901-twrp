@@ -1,0 +1,16 @@
+# Keep recovery permissive after the stock policy is patched at build time.
+# This is an init rc write, not a shell command. It only affects this recovery
+# boot and does not modify the normal Android boot/vendor_boot command line.
+on early-init
+    write /sys/fs/selinux/enforce 0
+
+# K901: clear the CHSC6540 ESD polling once the driver has probed. The module is
+# loaded by TWRP through TW_LOAD_VENDOR_MODULES, so this only has to wait.
+service k901_esd /system/bin/sh /system/bin/k901_esd.sh
+    user root
+    group root system
+    oneshot
+    disabled
+
+on boot
+    start k901_esd

@@ -1,0 +1,7 @@
+# Placeholder recovery policy overlay.
+#
+# The SPRD vendor_boot profile retains the stock vendor SELinux policy at
+# recovery/root/sepolicy and rewrites it with tools/patch_stock_sepolicy.sh so
+# that init and recovery run permissively. No additional typed rules are
+# required for this device, and the generated BoardConfig.mk does not add this
+# directory to BOARD_SEPOLICY_DIRS, so this file is documentation only.
